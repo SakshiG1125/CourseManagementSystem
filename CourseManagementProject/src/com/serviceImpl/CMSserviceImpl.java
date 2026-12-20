@@ -176,33 +176,169 @@ public class CMSserviceImpl implements CMSService {
 
 	@Override
 	public void updateDetails() {
-//		if (!isCourseAdded) {
-//			System.out.println("Add Course Id and Name first.");
-//			addCourse();
-//		}
-//		if (!isFacultyAdded) {
-//			System.out.println("Add Faculty Id and Name first.");
-//			addFaculty();
-//		}
-//		if (!isBatchAdded) {
-//			System.out.println("Add Batch Id and Name first.");
-//			addBatch();
-//		}
-//		if (!isStudentAdded) {
-//			System.out.println("Add Student Id and Name first.");
-//			addStudent();
-//		}
-////		System.out.println("___________________________");
-////		System.out.println("|      Update detail       |");
-////		System.out.println("----------------------------");
-////		System.out.println("|1.| Update Contact number |");
-////		System.out.println("|2.| Update Email Address  |");
-////		System.out.println("|3.| Update both           |");
-////		System.out.println("|__|_______________________|");
-////		
-////		
-////		
-////		System.out.println("\nEnter your choice:");  
+		if (!isCourseAdded) {
+			System.out.println("Add Course Id and Name first.");
+			addCourse();
+		}
+		if (!isFacultyAdded) {
+			System.out.println("Add Faculty Id and Name first.");
+			addFaculty();
+		}
+		if (!isBatchAdded) {
+			System.out.println("Add Batch Id and Name first.");
+			addBatch();
+		}
+		if (!isStudentAdded) {
+			System.out.println("Add Student Id and Name first.");
+			addStudent();
+		}
+//		System.out.println("___________________________");
+//		System.out.println("|      Update detail       |");
+//		System.out.println("----------------------------");
+//		System.out.println("|1.| Update Course Details |");
+//		System.out.println("|2.| Update Faculty Details|");
+//		System.out.println("|3.| Update Batch Details  |");
+//		System.out.println("|4.| Update Student Details|");
+//		System.out.println("|5.| Exit                  |");
+//		System.out.println("|__|_______________________|");
+////
+//		System.out.println("\nEnter your choice:");
+//		int updateCh = sc.nextInt();
+		boolean flag = true;
+
+		while (flag) {
+			System.out.println("___________________________");
+			System.out.println("|      Update detail       |");
+			System.out.println("----------------------------");
+			System.out.println("|1.| Update Course Details |");
+			System.out.println("|2.| Update Faculty Details|");
+			System.out.println("|3.| Update Batch Details  |");
+			System.out.println("|4.| Update Student Details|");
+			System.out.println("|5.| Exit                  |");
+			System.out.println("|__|_______________________|");
+
+			System.out.println("\nEnter your choice:");
+			int updateCh = sc.nextInt();
+
+			switch (updateCh) {
+			case 1:
+				System.out.println("___________________________");
+				System.out.println("|   Update Course Details  |");
+				System.out.println("----------------------------");
+				System.out.println("|1.| Update Course ID      |");
+				System.out.println("|2.| Update Course Name    |");
+				System.out.println("|3.| Exit                  |");
+				System.out.println("|__|_______________________|");
+
+				System.out.println("Enter your choice: ");
+				int ch1 = sc.nextInt();
+
+				if (ch1 == 1) {
+					System.out.println("Update Course Id: ");
+					int newCid = sc.nextInt();
+					course.setCid(newCid);
+					System.out.println("Course Id updated");
+				} else if (ch1 == 2) {
+					System.out.println("Update Course Name:");
+					String newCname = sc.next();
+					course.setCname(newCname);
+					System.out.println("Course Name updated");
+				} else {
+					System.out.println("Course details Updated: " + course.getCid() + " " + course.getCname());
+					
+				}
+				break;
+			case 2:
+				System.out.println("___________________________");
+				System.out.println("|  Update Faculty Details  |");
+				System.out.println("----------------------------");
+				System.out.println("|1.| Update Faculty ID     |");
+				System.out.println("|2.| Update Faculty Name   |");
+				System.out.println("|3.| Exit                  |");
+				System.out.println("|__|_______________________|");
+
+				System.out.println("Enter your choice: ");
+				int ch2 = sc.nextInt();
+
+				if (ch2 == 1) {
+					System.out.println("Update Faculty Id: ");
+					int newFid = sc.nextInt();
+					faculty.setFid(newFid);
+					System.out.println("Faculty Id updated");
+				} else if (ch2 == 2) {
+					System.out.println("Update Faculty Name:");
+					String newFname = sc.next();
+					faculty.setFname(newFname);
+					System.out.println("Faculty Name updated");
+				} else {
+					System.out.println("Faculty details Updated: " + faculty.getFid() + " " + faculty.getFname());
+					
+				}
+				break;
+			case 3:
+				System.out.println("___________________________");
+				System.out.println("|  Update Batch Details    |");
+				System.out.println("----------------------------");
+				System.out.println("|1.| Update Batch ID       |");
+				System.out.println("|2.| Update Batch Name     |");
+				System.out.println("|3.| Exit                  |");
+				System.out.println("|__|_______________________|");
+
+				System.out.println("Enter your choice: ");
+				int ch3 = sc.nextInt();
+
+				if (ch3 == 1) {
+					System.out.println("Update Batch Id: ");
+					int newBid = sc.nextInt();
+					batch.setBid(newBid);
+					System.out.println("Batch Id updated");
+				} else if (ch3 == 2) {
+					System.out.println("Update Batch Name:");
+					String newFname = sc.next();
+					batch.setBname(newFname);
+					System.out.println("Batch Name updated");
+				} else {
+					System.out.println("Batch details Updated: " + batch.getBid() + " " + batch.getBname());
+					
+				}
+				break;
+			case 4:
+				System.out.println("___________________________");
+				System.out.println("|  Update Student Details  |");
+				System.out.println("----------------------------");
+				System.out.println("|1.| Update Student ID     |");
+				System.out.println("|2.| Update Student Name   |");
+				System.out.println("|3.| Exit                  |");
+				System.out.println("|__|_______________________|");
+
+				System.out.println("Enter your choice: ");
+				int ch4 = sc.nextInt();
+
+				if (ch4 == 1) {
+					System.out.println("Update Student Id: ");
+					int newSid = sc.nextInt();
+					student.setSid(newSid);
+					System.out.println("Student Id updated");
+				} else if (ch4 == 2) {
+					System.out.println("Update Student Name:");
+					String newSname = sc.next();
+					student.setSname(newSname);
+					System.out.println("Student Name updated");
+				} else {
+					System.out.println("Student details Updated: " + student.getSid() + " " + student.getSname());
+					
+				}
+
+				break;
+
+			case 5:
+				System.out.println("Updation succsfully done!");
+				flag =false;
+				break;
+					
+			}
+		}
+
 //
 	}
 

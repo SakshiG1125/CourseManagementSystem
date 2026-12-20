@@ -24,6 +24,7 @@ public class CMSAdmin {
 			System.out.println("|7.| Add Student Details      |");
 			System.out.println("|8.| Show Student Details     |");
 			System.out.println("|9.| Update Details           |");
+			System.out.println("|0.| Exit                     |");
 			System.out.println("|__|__________________________|");
 
 			System.out.println("\nEnter your choice between 1 to 9: ");
@@ -57,7 +58,7 @@ public class CMSAdmin {
 			case 9:
 				cms.updateDetails();
 				break;
-			case 10:
+			case 0:
 				flag = false;
 				break;
 			default:
